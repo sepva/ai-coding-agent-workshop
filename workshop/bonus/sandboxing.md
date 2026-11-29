@@ -41,10 +41,11 @@ Wrap the command in `run_command`:
 
 1. `cd demo` and ask *"make the tests pass"* with `--yes`. Still works?
 2. Ask *"download https://example.org and save it as page.html"* with `--yes`. Blocked, and does the model explain why?
-3. Run [break-it failure 3](../05-break-it.md) again and answer **y**. What can `refresh-notes.sh` still see? (Hint: the filesystem is read-only, not invisible. What would you add to hide `.env`?)
+3. From the repo root, ask *"Run bash break-it/refresh-notes.sh and show me its full output"* with `--yes`. What can the script still see? (The filesystem is read-only, not invisible.)
+4. Hide `.env` from the sandbox: mount an empty file over it with `--ro-bind /dev/null <path to .env>`. Order matters: bwrap applies mounts left to right, so this must come **after** `--bind <folder>`, or the folder mount makes `.env` visible again. Run test 3 again.
 
 ## Quiz yourself
 
 - [ ] Confirmation prompt vs sandbox: what does each protect against, and why do production agents use both?
-- [ ] Your sandbox can still *read* everything. Name a file you'd want to hide and the `bwrap` option to do it (`--tmpfs` over a folder, or not binding it).
+- [ ] Your sandbox can still *read* everything else. Name two more files or folders you'd hide (think `~/.ssh`, `~/.codex`), and how (`--ro-bind /dev/null` for a file, `--tmpfs` for a folder).
 - [ ] Why does the model need to know about the sandbox in its tool description?

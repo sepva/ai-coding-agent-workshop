@@ -13,7 +13,7 @@ Two example skills are ready in [`bonus/agent-skills/`](../../bonus/agent-skills
 
 ## Build
 
-1. At start-up, scan `bonus/agent-skills/*/SKILL.md` (or a `skills/` folder of your choice). Read only the frontmatter: `name` and `description`.
+1. At start-up, scan `bonus/agent-skills/*/SKILL.md`. Find that folder relative to `agent.py` (`Path(__file__).parent / "bonus" / "agent-skills"`), not relative to the current folder: the test below runs your agent from another folder. Read only the frontmatter: `name` and `description`.
 2. Add one line per skill to the system prompt, under a heading like `## Skills (call load_skill to use one)`.
 3. Add a tool `load_skill(name)` that returns the body of that `SKILL.md`.
 

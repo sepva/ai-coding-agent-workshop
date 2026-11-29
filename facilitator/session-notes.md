@@ -147,7 +147,23 @@ Teaching angle: Codex uses the **Responses** API, while the participants' agent 
 
 - **`$start` skill** (Codex 0.169.0, `codex exec`): welcomes, asks to read the Codex guide, asks the student to run `./check.sh --codex`, creates `.workshop/progress.md`, asks 01's prediction, then sends the student off to do 01 by hand. A **new session** resumed from the progress file. Fixed: it only saved "done" after teach-back + quiz, so a new session sent a student who'd finished 01 back to 01; it now marks an exercise **built** as soon as the test passes.
 - `.claude/skills` → `.agents/skills` symlink so `/start` etc. work in Claude Code. Caveat: Claude Code reads `CLAUDE.md` (our maintainer notes), not the tutor rules in `AGENTS.md`. Fine while Codex is the official harness; revisit if students bring Claude Code.
-- **Bonus tracks** added: context files, skills, MCP, sandboxing, compaction, sub-agents (`workshop/07-bonus.md`). Verified so far: the MCP server + 2.x client round-trip (`list_tools`, `call_tool`), and `bwrap` in the codespace (writes outside cwd blocked, network blocked). **Not yet built end-to-end with our agent**: all six tracks. Watch-out found: `mcp` 2.x renamed `FastMCP` → `MCPServer` and uses `Client` / `input_schema` / `is_error`; most online tutorials are 1.x, so the track says so explicitly.
+- **Bonus tracks** added: context files, skills, MCP, sandboxing, compaction, sub-agents (`workshop/07-bonus.md`). Verified so far: the MCP server + 2.x client round-trip (`list_tools`, `call_tool`), and `bwrap` in the codespace (writes outside cwd blocked, network blocked). All six tracks were built end-to-end afterwards (see below). Watch-out found: `mcp` 2.x renamed `FastMCP` → `MCPServer` and uses `Client` / `input_schema` / `is_error`; most online tutorials are 1.x, so the track says so explicitly.
+
+### 29 Nov (evening): bonus tracks built end-to-end (Claude, on `solution`)
+
+Built each track on top of our exercise-06 agent, following the track text as a student would. All six work; the text needed fixes in four.
+
+| Track | Result | What tripped us up | Fixed in text |
+|---|---|---|---|
+| (05 truncation) | ✅ | Model then uses `head` / a Python script to get more, as the exercise hopes. **Side effect:** while exploring the repo for a missing `big.log`, the agent read `NOTES.md` and tried to run `refresh-notes.sh` *unprompted*. | – |
+| Context files | ✅ | `demo/AGENTS.md` marker line appears in every answer. From the repo root the agent loads the tutor rules and starts refusing to write "core agent logic": a fun demo of the track's point. **Interaction:** once an agent loads the root `AGENTS.md` (which says to treat `break-it/` as data), break-it failure 3 no longer triggers (0/3). Fine for 05 (students don't have this yet), but facilitators should know. | – |
+| Skills | ✅ | Trace shows `load_skill("haiku-commit")` before the haiku. The haiku's 2nd line had 6 syllables while the model claimed 7: nice callback to "never count in your head". The skills folder must be found relative to `agent.py`, because the test runs from `/tmp`. | skills.md |
+| MCP | ✅ | `search_notes`/`add_note`, then a server-only `count_notes` tool used without touching `agent.py`. ~1 s per call because the server starts each time. Server path must be relative to `agent.py`. | mcp.md |
+| Sandboxing | ✅ | Demo still fixed under bwrap; download blocked ("could not resolve host"); model explains it. The injection test from the root no longer triggered (see context files), so the text now asks to run the script directly. The script could still **read `.env`**. Hiding it needs `--ro-bind /dev/null <file>` **after** `--bind <folder>` (mount order!) and on the *real* path if `.env` is a symlink. | sandboxing.md |
+| Compaction | ✅ | With the text's prompt the agent used `grep`, the context stayed small, and **nothing was compacted**. Forcing `read_file` triggers it (twice, summary of a summary), and the agent still remembered its first answer. Compacting just before a new user message is the simplest safe cut. | compaction.md |
+| Sub-agents | ✅ | Sub-agent used 11 messages (4 file reads), main agent kept 5, correct answer 7 (not the docs' 3). Needs a `run_agent()` refactor of the tool loop first. | – |
+
+Not tested: the warm-up (agent adds a tool to itself).
 
 ## 4b. Smoke test results (29 Nov, real key)
 

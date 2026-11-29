@@ -17,9 +17,13 @@ Talking to the server (Codex may write this plumbing; ask it to keep it small):
 
 ```python
 import asyncio
+from pathlib import Path
+
 from mcp import Client, StdioServerParameters
 
-SERVER = StdioServerParameters(command="python3", args=["bonus/mcp/notes_server.py"])
+SERVER = StdioServerParameters(
+    command="python3", args=[str(Path(__file__).parent / "bonus" / "mcp" / "notes_server.py")]
+)  # path relative to agent.py, so it works from any folder
 
 async def list_mcp_tools():
     async with Client(SERVER) as client:
@@ -31,12 +35,14 @@ async def call_mcp_tool(name, args):
         return "\n".join(c.text for c in result.content)
 ```
 
-(Starting the server per call is slow but simple. Keeping one connection open is a nice next step.)
+(Starting the server per call costs about a second each time, but it's simple. Keeping one connection open is a nice next step.)
+
+At start-up, `asyncio.run(list_mcp_tools())` gives you the list once.
 
 **You write:**
 
 1. Turn each MCP tool into an entry in your `tools` list. Compare the fields: `name`, `description`, `input_schema` vs your `function.parameters`.
-2. In your tool dispatch: if the name belongs to an MCP tool, call `asyncio.run(call_mcp_tool(name, args))`.
+2. In your tool dispatch: if the name belongs to an MCP tool, call `asyncio.run(call_mcp_tool(name, args))`. If `result.is_error` is true, return the text as an error, so the model knows the call failed.
 
 ## Test
 
