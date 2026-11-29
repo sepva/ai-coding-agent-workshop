@@ -35,9 +35,11 @@ Nothing to install locally: everything runs in the codespace, a disposable Linux
 | 1:05 | [04 · Real tools](./workshop/04-real-tools.md) | an agent that fixes a failing test |
 | 1:30 | [05 · Break-it round](./workshop/05-break-it.md) | three written diagnoses |
 | 1:45 | [06 · Showdown](./workshop/06-showdown.md) | two scores and one lesson |
-| +30 | [07 · Extension](./workshop/07-extension.md) | an agent that changed itself |
+| +30 | [07 · Bonus tracks](./workshop/07-bonus.md): MCP, skills, sandboxing, … | one modern agent feature, built yourself |
 
 Read [how we use Codex](./workshop/how-we-use-codex.md) before exercise 02.
+
+**Easiest way in:** run `codex` in the repo root and type `$start`. Codex then guides you through every exercise, one step at a time, and remembers where you were (in `.workshop/progress.md`). Other agents that support skills (Claude Code, Copilot) can use `/start`.
 
 ## What you'll be able to do afterwards
 
@@ -53,7 +55,8 @@ Read [how we use Codex](./workshop/how-we-use-codex.md) before exercise 02.
 |---|---|
 | `workshop/` | The exercises, in order |
 | `AGENTS.md` | Tutor rules Codex reads at start-up |
-| `.agents/skills/` | `$quiz-me`, `$hint`, `$explain-trace` for Codex |
+| `.agents/skills/` | `$start`, `$quiz-me`, `$hint`, `$explain-trace` for Codex (`.claude/skills` points here too) |
+| `bonus/` | Material for the bonus tracks: an MCP server, example skills |
 | `demo/` | Tiny project with one failing test, for your agent to fix |
 | `break-it/` | Material for the break-it round (contains a deliberate prompt injection) |
 | `showdown/` | Five tasks and a scoring script |
@@ -67,4 +70,4 @@ From exercise 04 on, your agent runs shell commands chosen by a language model. 
 ## After the session
 
 - [Run your agent on a local model with LM Studio](./workshop/after-the-session/lm-studio.md).
-- The [extension topics](./workshop/07-extension.md): compaction, MCP, sub-agents, streaming, parallel tool calls, memory.
+- The [bonus tracks](./workshop/07-bonus.md): context files, skills, MCP, sandboxing, compaction, sub-agents.

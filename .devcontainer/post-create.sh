@@ -5,12 +5,12 @@ set -euo pipefail
 REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 CODEX_VERSION="0.169.0"   # pinned: bump only after a dry run (see facilitator/session-notes.md)
 
-echo "==> System tools (ripgrep, jq)"
+echo "==> System tools (ripgrep, jq, bubblewrap)"
 # The python base image ships a Yarn apt source with an expired signing key, which makes
 # `apt-get update` fail. We don't need Yarn, so drop that source.
 sudo rm -f /etc/apt/sources.list.d/yarn.list
 sudo apt-get update -qq
-sudo apt-get install -y -qq ripgrep jq >/dev/null
+sudo apt-get install -y -qq ripgrep jq bubblewrap >/dev/null
 
 echo "==> Python packages"
 pip install --quiet --disable-pip-version-check -r "$REPO_DIR/requirements.txt"

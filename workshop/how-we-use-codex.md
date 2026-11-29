@@ -23,7 +23,7 @@ The rules live in [`AGENTS.md`](../AGENTS.md), which Codex reads at start-up. Yo
 codex            # interactive, in the repo root
 ```
 
-Start each exercise by telling it where you are: *"I'm on workshop/02-chat-loop.md."*
+Type `$start` and Codex guides you through the exercises in order, and remembers where you were. Or work on your own and start each exercise by telling it where you are: *"I'm on workshop/02-chat-loop.md."*
 
 ## Three skills to call
 
@@ -31,6 +31,7 @@ Type these in Codex:
 
 | Skill | When |
 |---|---|
+| `$start` | Begin, or pick up where you left off. Guides you through everything. |
 | `$hint` | You are stuck. Each call goes one level deeper, but never gives the full solution. |
 | `$explain-trace` | You have a `--debug` trace and want to check you read it right. |
 | `$quiz-me` | You think you are done with an exercise. Do it before moving on. |

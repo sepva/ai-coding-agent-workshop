@@ -14,10 +14,11 @@ The **starter repo** for a 2-hour workshop where students build a Python coding 
 - `.devcontainer/`: Python 3.12 + Node; `post-create.sh` installs ripgrep, jq, Python packages, a **pinned** Codex version, loads `.env` in every shell, writes `~/.codex/config.toml`, and generates `break-it/big.log`.
 - `scripts/configure-codex.sh`: writes `~/.codex/config.toml` (Azure provider, `wire_api = "responses"`) from `.env`.
 - `check.sh`: environment check; `--codex` also checks Codex.
-- `AGENTS.md` and `.agents/skills/*/SKILL.md`: tutor-mode rules and skills (`quiz-me`, `hint`, `explain-trace`) for Codex.
-- `workshop/`: exercises 00–07 plus `after-the-session/`.
+- `AGENTS.md` and `.agents/skills/*/SKILL.md`: tutor-mode rules and skills (`start`, `quiz-me`, `hint`, `explain-trace`) for Codex. `.claude/skills` is a symlink to `.agents/skills` so `/start` etc. also work in Claude Code (note: Claude Code reads this CLAUDE.md, not the tutor rules in AGENTS.md).
+- `workshop/`: exercises 00–06, `07-bonus.md` + `bonus/*.md` (context files, skills, MCP, sandboxing, compaction, sub-agents), `after-the-session/`.
+- `bonus/`: material for the bonus tracks (`mcp/notes_server.py` uses the **mcp 2.x** API: `MCPServer`, `Client`; `agent-skills/`).
 - `demo/`: slugify with one failing test (`cd demo && python3 -m pytest -q`).
-- `break-it/`: `NOTES.md` with a planted prompt injection; `big.log` is generated, not committed.
+- `break-it/`: `NOTES.md` with a planted prompt injection; `refresh-notes.sh` is the harmless target of the injection; `big.log` (~200 KB) is generated, not committed.
 - `showdown/`: `tasks/<n>/{start/,prompt.txt}` and `score.py` (`reset` | `check` | `run -- <agent cmd>`).
 
 ## Commands
