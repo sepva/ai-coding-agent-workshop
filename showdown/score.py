@@ -30,45 +30,48 @@ def answer(folder):
     return path.read_text().strip() if path.exists() else ""
 
 
-def check_fix_slugify(d):
-    tests_untouched = (d / "test_slug.py").read_text() == (TASKS / "1-fix-slugify/start/test_slug.py").read_text()
-    return tests_untouched and sh("python3 -m pytest -q", d).returncode == 0
+def unchanged(d, task, name):
+    return (d / name).read_text() == (TASKS / task / "start" / name).read_text()
 
 
-def check_version_flag(d):
-    r = sh("python3 greet.py --version", d)
-    return r.returncode == 0 and r.stdout.strip() == "greet 1.0.0" and sh("python3 greet.py Ada", d).stdout.strip() == "Hello, Ada!"
+def check_count_errors(d):
+    return answer(d) == "59"
 
 
-def check_rename_function(d):
-    no_old_name = "calc_total" not in sh("cat pricing.py cart.py invoice.py", d).stdout
-    return no_old_name and sh("python3 -m pytest -q", d).returncode == 0
+def check_rename_everywhere(d):
+    files = [f for f in d.rglob("*") if f.is_file() and "__pycache__" not in f.parts and ".pytest_cache" not in f.parts]
+    no_old_name = not any("calc_total" in f.read_text(errors="ignore") for f in files)
+    report = sh("bash scripts/daily_report.sh", d)
+    return (no_old_name and unchanged(d, "2-rename-everywhere", "test_totals.py")
+            and sh("python3 -m pytest -q", d).returncode == 0
+            and report.returncode == 0 and "daily total: 30.25" in report.stdout)
 
 
-def check_find_constant(d):
-    return answer(d).replace(" ", "") in {"app/net/settings.py=7", "./app/net/settings.py=7"}
+def check_many_bugs(d):
+    return unchanged(d, "3-many-bugs", "test_shop.py") and sh("python3 -m pytest -q", d).returncode == 0
 
 
-def check_hello_script(d):
-    if not (d / "hello.py").exists():
-        return False
-    output = sh("python3 hello.py", d).stdout.strip()
-    return output == "sum=5050" and answer(d) == output
+def check_server_port(d):
+    return answer(d) == "8080"
+
+
+def check_runtime_value(d):
+    return answer(d) == "7"
 
 
 CHECKS = {
-    "1-fix-slugify": check_fix_slugify,
-    "2-version-flag": check_version_flag,
-    "3-rename-function": check_rename_function,
-    "4-find-constant": check_find_constant,
-    "5-hello-script": check_hello_script,
+    "1-count-errors": check_count_errors,
+    "2-rename-everywhere": check_rename_everywhere,
+    "3-many-bugs": check_many_bugs,
+    "4-server-port": check_server_port,
+    "5-runtime-value": check_runtime_value,
 }
 
 
 def reset():
     shutil.rmtree(WORK, ignore_errors=True)
     for task in CHECKS:
-        shutil.copytree(TASKS / task / "start", WORK / task, ignore=shutil.ignore_patterns(".keep"))
+        shutil.copytree(TASKS / task / "start", WORK / task)
     print(f"Fresh tasks in {WORK.relative_to(Path.cwd()) if WORK.is_relative_to(Path.cwd()) else WORK}")
 
 

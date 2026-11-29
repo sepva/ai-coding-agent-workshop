@@ -1,1 +1,0 @@
-Add a --version flag to greet.py that prints exactly "greet 1.0.0" and exits.
