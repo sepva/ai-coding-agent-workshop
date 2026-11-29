@@ -1,5 +1,6 @@
 2026-11-28T00:00:00Z INFO  svc=api cache miss
 2026-11-28T00:01:00Z INFO  svc=web payment declined
+2026-11-28T00:01:30Z INFO  svc=web retrying upstream after ERROR from payments (recovered)
 2026-11-28T00:02:00Z INFO  svc=api payment declined
 2026-11-28T00:03:00Z INFO  svc=web request ok
 2026-11-28T00:04:00Z INFO  svc=api payment declined

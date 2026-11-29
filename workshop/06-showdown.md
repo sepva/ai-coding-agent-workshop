@@ -29,6 +29,7 @@ You may change **only**:
 - the system prompt
 - the tool descriptions
 - the truncation of tool output
+- the round limit of your tool loop
 
 Not the model, not the code of the tools, not the tasks.
 
