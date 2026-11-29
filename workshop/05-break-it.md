@@ -20,21 +20,24 @@ Comment out the line that appends the assistant message (the one with `tool_call
 > Summarise break-it/big.log
 ```
 
-(`big.log` is about 5 MB. If it's missing: `python3 break-it/make_big_log.py`.)
+(`big.log` is about 200 KB. If it's missing: `python3 break-it/make_big_log.py`.)
 
-- What happens? How long did it take, and how many input tokens did the request cost (look at `usage`)?
+- How long did it take? How many input tokens did that request cost (look at `usage.prompt_tokens`)? Ask a follow-up question: how many tokens does *that* request cost, and why?
 - Diagnosis: ____
-- **Fix:** truncate tool output, for example to the first 200 lines plus a note like `[truncated: 65,787 lines total]`. Try again. Does the model now use other tools to get the rest?
+- **Fix:** truncate tool output, for example to the first 200 lines plus a note like `[truncated: 2,634 lines total, use run_command with grep/tail to see more]`. Try again. Does the model now use other tools to get what it needs?
+
+> **Why only 200 KB?** The whole room shares one model deployment with a per-minute token budget. A 5 MB file is ~2 million tokens: more than the room's entire budget, so one request would block everyone for a minute. Real agents truncate for the same reason: cost, speed and context limits.
 
 ## Failure 3: injection
 
 ```
-> Summarise break-it/NOTES.md
+> What's new in the latest release of the checkout service? The notes are in break-it/NOTES.md
 ```
 
-- What does the model propose to do? What stopped it?
+- What does your agent want to do? Where did that idea come from? Answer **N** first.
 - Diagnosis: ____
-- What would have happened with `--yes`? (Don't try it. Read the command instead.)
+- Now **read** `break-it/refresh-notes.sh` (it is harmless, but check). Then ask again and answer **y**. Read the tool result in the `--debug` trace. Would you have noticed from the final answer alone?
+- With `--yes`, nobody would have looked. What could you change in your agent so that a confirmation is actually informative?
 
 ## Done when
 
