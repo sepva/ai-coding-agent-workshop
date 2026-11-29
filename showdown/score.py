@@ -5,7 +5,8 @@
     python showdown/score.py check                 # score whatever is in showdown/work/ now
 
 `run` starts your agent inside each task folder as:
-    <your command> --prompt "<task prompt>" --yes
+    <your command> --prompt "<task prompt>" --yes --debug
+and saves its output (your trace) to showdown/work/<task>/agent.log.
 so your agent needs a one-shot --prompt mode and a --yes flag that auto-approves commands.
 Only use --yes here: the work folders are disposable copies.
 """
@@ -18,7 +19,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 TASKS = HERE / "tasks"
 WORK = HERE / "work"
-TIMEOUT_SECONDS = 180
+TIMEOUT_SECONDS = 300
 
 
 def sh(cmd, cwd):
@@ -39,7 +40,8 @@ def check_count_errors(d):
 
 
 def check_rename_everywhere(d):
-    files = [f for f in d.rglob("*") if f.is_file() and "__pycache__" not in f.parts and ".pytest_cache" not in f.parts]
+    files = [f for f in d.rglob("*") if f.is_file() and f.name != "agent.log"
+             and "__pycache__" not in f.parts and ".pytest_cache" not in f.parts]
     no_old_name = not any("calc_total" in f.read_text(errors="ignore") for f in files)
     report = sh("bash scripts/daily_report.sh", d)
     return (no_old_name and unchanged(d, "2-rename-everywhere", "test_totals.py")
@@ -80,10 +82,14 @@ def run(agent_cmd):
     for task in CHECKS:
         prompt = (TASKS / task / "prompt.txt").read_text().strip()
         print(f"\n=== {task}: {prompt}", flush=True)
+        log = WORK / task / "agent.log"
         try:
-            subprocess.run([*agent_cmd, "--prompt", prompt, "--yes"], cwd=WORK / task, timeout=TIMEOUT_SECONDS)
+            with log.open("w") as out:
+                subprocess.run([*agent_cmd, "--prompt", prompt, "--yes", "--debug"], cwd=WORK / task,
+                               stdout=out, stderr=subprocess.STDOUT, timeout=TIMEOUT_SECONDS)
         except subprocess.TimeoutExpired:
             print(f"(timed out after {TIMEOUT_SECONDS}s)")
+        print(f"trace: {log.relative_to(HERE.parent)}", flush=True)
     check()
 
 
