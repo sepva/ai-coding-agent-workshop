@@ -25,7 +25,7 @@ codex            # interactive, in the repo root
 
 Type `$start` and Codex guides you through the exercises in order, and remembers where you were. Or work on your own and start each exercise by telling it where you are: *"I'm on workshop/02-chat-loop.md."*
 
-## Three skills to call
+## Skills to call
 
 Type these in Codex:
 

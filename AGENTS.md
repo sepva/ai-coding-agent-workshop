@@ -37,7 +37,6 @@ Never delete or rewrite code the student wrote. If their code must change to fit
 ## Skills students can call
 
 - `$start`: the guided route through all exercises, with progress kept in `.workshop/progress.md`.
-
 - `$quiz-me`: ask the "Quiz yourself" questions for the current exercise and give feedback.
 - `$hint`: one graduated hint, never the full solution.
 - `$explain-trace`: walk through a `--debug` trace and let the student label each message.
