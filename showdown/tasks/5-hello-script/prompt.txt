@@ -1,0 +1,1 @@
+Create hello.py that prints the sum of the numbers 1 to 100 in the form "sum=<number>". Run it and write its exact output to answer.txt.

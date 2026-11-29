@@ -1,97 +1,36 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for Claude Code when maintaining this repository. (Students use Codex, which reads `AGENTS.md` instead.)
 
-## Project Overview
+## What this repo is
 
-This is an educational AI coding agent built with C# and .NET 9.0. It's a workshop project designed to teach how to build a functional AI coding agent that can interact with LLMs, handle tool calling, and execute commands. The agent uses OpenAI's chat completion API format (compatible with Ollama and other providers) and implements a REPL-style interface with tool calling capabilities.
+The **starter repo** for a 2-hour workshop where students build a Python coding agent in a GitHub Codespace, using Codex CLI as a tutor. There is deliberately **no reference solution on `main`**: students' Codex must not be able to read one. Our own worked solution lives on a **local-only** `solution` branch: never push it.
 
-## Development Commands
+- Session plan (Dominique's): `facilitator/session-plan.md`
+- Iteration log (what we change and why): `facilitator/session-notes.md`. Add an entry when you find something unclear or change the approach.
 
-### Build
+## Layout
+
+- `.devcontainer/`: Python 3.12 + Node; `post-create.sh` installs ripgrep, jq, Python packages, a **pinned** Codex version, loads `.env` in every shell, writes `~/.codex/config.toml`, and generates `break-it/big.log`.
+- `scripts/configure-codex.sh`: writes `~/.codex/config.toml` (Azure provider, `wire_api = "responses"`) from `.env`.
+- `check.sh`: environment check; `--codex` also checks Codex.
+- `AGENTS.md` and `.agents/skills/*/SKILL.md`: tutor-mode rules and skills (`quiz-me`, `hint`, `explain-trace`) for Codex.
+- `workshop/`: exercises 00–07 plus `after-the-session/`.
+- `demo/`: slugify with one failing test (`cd demo && python3 -m pytest -q`).
+- `break-it/`: `NOTES.md` with a planted prompt injection; `big.log` is generated, not committed.
+- `showdown/`: `tasks/<n>/{start/,prompt.txt}` and `score.py` (`reset` | `check` | `run -- <agent cmd>`).
+
+## Commands
+
+```bash
+./check.sh [--codex]
+python3 showdown/score.py reset && python3 showdown/score.py check
+cd demo && python3 -m pytest -q   # exactly one test should fail
 ```
-dotnet build
-```
 
-### Run Tests
-```
-dotnet test
-```
+## Model / API facts
 
-### Run the Application
-```
-dotnet run --project JCode
-```
-
-### Run a Single Test
-```
-dotnet test --filter "FullyQualifiedName~JCode.Tests.ChatCommandTests.Hello_world"
-```
-
-## Architecture
-
-### Core Components
-
-**ChatCommand (JCode\ChatCommand.cs)**: The main command handler that orchestrates the entire chat flow
-- Manages conversation history as a list of ChatMessage objects
-- Implements a tool call chain with max 10 iterations to prevent infinite loops
-- Uses streaming chat completions for real-time response display
-- Parses tool calls from model output using regex-based JSON extraction (required for Ollama/Qwen compatibility)
-- Tracks token usage statistics via Stats record
-
-**Tool Call Flow**:
-1. User provides prompt → added to conversation as user message
-2. HandleToolCallChainAsync() iterates up to 10 times:
-   - RunInference() calls the LLM with current conversation + available tools
-   - Response is added as assistant message
-   - ParseToolCall() checks if response contains a tool call request
-   - If tool call found: execute it via Call(), add result as tool message, continue loop
-   - If no tool call: break and display final response
-
-**Available Tools**:
-- `get_secret`: Returns hardcoded secret ("Key lime pie")
-- `powershell`: Executes PowerShell scripts for file operations, directory inspection, and running scripts
-
-**System Prompt**: Loaded from `prompts/system_prompt.md` at session start
-
-**Test Strategy (JCode.Tests\Tests.cs)**:
-- End-to-end acceptance tests that verify agent behavior through Spectre.Console.Testing
-- Tests use TestConsole to simulate user input and capture output
-- Tests verify: basic prompts, conversation history retention, tool calling (get_secret), file operations (read/write via PowerShell), and code execution
-
-### Key Technical Details
-
-- Uses Spectre.Console for rich terminal UI with panels, emoji support, and markup
-- Model responses are streamed token-by-token with live display updates
-- JSON tool call parsing handles Ollama/Qwen format quirks (extracts JSON from markdown code blocks)
-- PowerShell integration via System.Management.Automation for executing scripts
-- Conversation can be reset with `/clear` command
-- Currently configured for Ollama endpoint at `http://192.168.129.27:11434/v1` with `qwen2.5-coder:7b-instruct`
-
-### Test Patterns
-
-Tests follow a pattern of:
-1. Create TestConsole and queue input commands via PushTextWithEnter()
-2. Create CommandAppTester with ChatCommand
-3. Run the app
-4. Assert on exit code and output content
-
-All tests end with "exit" command to terminate the REPL loop.
-
-## Workshop Progression
-
-The README.md describes a step-by-step workshop to build this agent:
-1. Basic REPL with model interaction
-2. System prompts
-3. Conversation history
-4. Tool calling basics
-5. File reading/writing tools
-6. Bash/PowerShell execution
-
-Tests correspond to these workshop steps and serve as acceptance criteria.
-
-## Configuration
-
-- Model endpoint configured in ChatCommand constructor (currently hardcoded for Ollama)
-- System prompt loaded from `prompts/system_prompt.md`
-- User secrets supported (UserSecretsId configured in .csproj)
+- Azure AI Foundry, one `gpt-6-luna` deployment for both uses.
+- Students' agent: Chat Completions at `$AZURE_OPENAI_ENDPOINT/openai/v1/chat/completions`, header `api-key`. Requests with `tools` **must** include `"reasoning_effort": "none"`.
+- Codex: Responses API via `~/.codex/config.toml`.
+- Never commit `.env` or keys. Keys come from the infra repo (`dominique-biesmans-ae/ai-coding-agent-workshop-infra`).

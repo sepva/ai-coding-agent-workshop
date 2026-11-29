@@ -1,8 +1,7 @@
-bin/
-obj/
-/packages/
-riderModule.iml
-/_ReSharper.Caches/
-.idea
-*.user
-.claude/settings.local.json
+.env
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+break-it/big.log
+showdown/work/

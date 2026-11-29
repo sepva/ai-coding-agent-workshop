@@ -1,123 +1,70 @@
-# AI Coding Agent Workshop
+# Build your own AI coding agent
 
-Build your own working AI coding agent from scratch. For educational purposes only.
+In two hours you build a working coding agent in Python: a terminal chat program that can read, search and edit files and run commands. It will fix a failing test on its own.
 
-## Inspiration
+You build it **with** a coding agent (Codex), set up as a tutor: it types the plumbing, you write the core, and it keeps checking that you understand what you're building.
 
-This workshop was modeled after Geoffrey Huntley's amazing blog post [how to build a coding agent: free workshop](https://ghuntley.com/agent/)
+Inspired by Geoffrey Huntley's [how to build a coding agent](https://ghuntley.com/agent/) and based on [jovaneyck/ai-coding-agent](https://github.com/jovaneyck/ai-coding-agent).
 
-## Overview
+## Before the session (5 min)
 
-This workshop guides you through building a functional AI coding agent that can:
-- Can be fully tweaked by using a system prompt
-- Maintain conversational context
-- Use tool calling to interact with the system
-- Read and write files
-- Execute code and shell commands
+1. Sign in to GitHub (or create a free account).
+2. On this repo, click **Code** → **Codespaces** → **Create codespace on main**.
+3. Wait until the editor loads and the setup finishes (a few minutes the first time). Open a terminal and run:
 
-By the end, you'll understand the core concepts behind AI assistants like GitHub Copilot, Cursor, and Claude Code.
+   ```bash
+   ./check.sh
+   ```
 
-## Prerequisites
+   It should print `environment ready, key missing`. The key is handed out in the room.
+4. Stop the codespace (**Code** → **Codespaces** → `…` → **Stop**). Bring your laptop and charger.
 
-- Advanced (networking, async, IO) programming knowledge in your chosen language (C#, Python, JavaScript, etc.)
-- Familiarity with http APIs and JSON
-- A development environment set up
-- Either:
-  - LM Studio with a local model (highly recommended for learning about LLM's), OR
-  - An OpenAI API key provided by the facilitator
+Nothing to install locally: everything runs in the codespace, a disposable Linux machine in GitHub's cloud. The free GitHub plan covers it easily. Delete the codespace after the workshop.
 
-## Can I use AI to build this agent for me?
+*No GitHub?* With Docker and VS Code you can open this repo locally with **Dev Containers: Reopen in Container**.
 
-Yes. But remember that the goal of this workshop is to understand how these things work by building one yourself. Make sure to work step by step and verify your understanding at each stage. The "Quiz Yourself" sections are designed to help with this. If in doubt, ask your AI clarifying questions or call over your facilitator to discuss the exercise topics more in detail.
+## The session
 
-## Workshop Exercises
+| Time | Exercise | You leave with |
+|---|---|---|
+| 0:00 | [00 · Setup check](./workshop/00-setup.md) | `environment OK` |
+| 0:10 | [01 · Be the harness by hand](./workshop/01-be-the-harness.md) *(no Codex)* | a tool call done with `curl` |
+| 0:25 | [02 · Chat loop, history, system prompt](./workshop/02-chat-loop.md) | a chat program that remembers |
+| 0:40 | [03 · The tool loop](./workshop/03-tool-loop.md) | an annotated `--debug` trace |
+| 1:00 | *Break* | |
+| 1:05 | [04 · Real tools](./workshop/04-real-tools.md) | an agent that fixes a failing test |
+| 1:30 | [05 · Break-it round](./workshop/05-break-it.md) | three written diagnoses |
+| 1:45 | [06 · Showdown](./workshop/06-showdown.md) | two scores and one lesson |
+| +30 | [07 · Extension](./workshop/07-extension.md) | an agent that changed itself |
 
-Follow these exercises in order. Each step builds upon the previous one:
+Read [how we use Codex](./workshop/how-we-use-codex.md) before exercise 02.
 
-### 0. [Explore Local LLMs with LM Studio](./workshop/00-optional-lm-studio.md) *(Optional)*
-Get hands-on experience with local language models before building your agent.
+## What you'll be able to do afterwards
 
-### 1. [Hello World - Building Your First REPL](./workshop/01-hello-world.md)
-Create a basic conversation loop that sends messages to an LLM and displays responses.
+1. Explain that an agent is a model called in a loop, with the message list as its only state.
+2. Describe the four message types in a tool call and say who executes the tool.
+3. Read a raw trace and tell which lines the model wrote and which your program wrote.
+4. Name three ways an agent fails (lost history, oversized output, prompt injection) and a defence for each.
+5. Improve an agent's results by changing its tools and prompts, not the model.
 
-### 2. [Conversation History](./workshop/02-conversation-history.md)
-Implement memory so your agent can maintain context across multiple turns.
+## What's in this repo
 
-### 3. [Adding a System Prompt](./workshop/03-system-prompt.md)
-Learn how to control LLM behavior using system messages.
+| Path | What |
+|---|---|
+| `workshop/` | The exercises, in order |
+| `AGENTS.md` | Tutor rules Codex reads at start-up |
+| `.agents/skills/` | `$quiz-me`, `$hint`, `$explain-trace` for Codex |
+| `demo/` | Tiny project with one failing test, for your agent to fix |
+| `break-it/` | Material for the break-it round (contains a deliberate prompt injection) |
+| `showdown/` | Five tasks and a scoring script |
+| `check.sh` | Environment check |
+| `facilitator/` | Session plan and iteration notes, for facilitators |
 
-### 4. [Tool Calling Basics](./workshop/04-tool-calling-basics.md)
-Understand the fundamentals of function calling with a simple `get_secret` tool.
+## Safety
 
-### 5. [Reading Files](./workshop/05-reading-files.md)
-Implement a practical tool that allows the LLM to read file contents.
+From exercise 04 on, your agent runs shell commands chosen by a language model. That's why it asks before every command, and why you work in a disposable codespace. Don't point it at anything you care about.
 
-### 6. [Writing Files](./workshop/06-writing-files.md)
-Enable your agent to create and modify files on disk.
+## After the session
 
-### 7. [Running Scripts](./workshop/07-running-scripts.md)
-Add the ability to execute shell commands and scripts. ⚠️ **Use with caution!**
-
-## Expected Time
-
-- Core exercises (1-7): ~60-90 minutes
-- With optional LM Studio exploration: +30 minutes
-
-## Tips for Success
-
-- **Work incrementally**: Complete each exercise before moving to the next
-- **Test frequently**: Verify each feature works before adding complexity
-- **Keep it simple**: Don't over-engineer early exercises, we'll be pressed for time already
-- **Consider automated testing**: End-to-end automated tests save time on regression testing
-
-## What You'll Learn
-
-- How LLMs process conversations and maintain context
-- The OpenAI chat completion API format
-- Tool calling / function calling mechanisms
-- Architecture of AI agents with tool calling capabilities
-- Security considerations for AI agents with system access
-
-## Reference Implementation
-
-A complete C# implementation is available in this repository for reference. See `JCode/ChatCommand.cs` for the main implementation and `JCode.Tests/Tests.cs` for test examples.
-
-## Safety Warning
-
-⚠️ **Important**: Exercise 7 (Running Scripts) allows the AI to execute arbitrary commands on your system. This can be dangerous!
-
-## Stretch Goals
-
-Completed the workshop? Here are ideas for taking your agent further. Each represents a real capability found in production AI coding agents.
-
-### Context Window Compression
-
-As conversations grow, you'll eventually hit the model's context window limit. Implement a strategy to compress older messages — for example, by summarizing earlier turns into a single system message while keeping recent messages intact. This lets your agent handle long sessions without losing important context.
-
-### Spawning and Managing Sub-Agents
-
-Instead of handling everything in a single conversation, your agent can delegate subtasks to separate agent instances. For example, a "research" sub-agent could explore the codebase while the main agent continues planning. This requires managing multiple conversations, passing context between them, and merging results.
-
-### MCP (Model Context Protocol) Integration
-
-[MCP](https://modelcontextprotocol.io) is an open standard for connecting AI agents to external tools and data sources. Instead of hardcoding tools like `read_file` and `write_file`, you can implement an MCP client that dynamically discovers and uses tools exposed by MCP servers — making your agent extensible without code changes.
-
-### Streaming Responses
-
-Show the model's output token-by-token as it's generated instead of waiting for the full response. This dramatically improves perceived responsiveness and lets users interrupt early if the model is heading in the wrong direction.
-
-### Human-in-the-Loop Confirmation
-
-Add a confirmation step before executing dangerous operations (file writes, script execution). The agent presents what it intends to do and waits for user approval. This is how production agents like Claude Code and GitHub Copilot balance autonomy with safety.
-
-### Multi-Tool Calls Per Turn
-
-Some models can request multiple tool calls in a single response (e.g., reading three files at once). Implement parallel tool execution to speed up multi-step workflows.
-
-### Persistent Memory Across Sessions
-
-Save and reload conversation history so your agent can pick up where it left off. Consider what should be persisted (full history? a summary?) and how to handle stale context.
-
-## Next Steps After the Workshop
-
-Happy building! 🤖
+- [Run your agent on a local model with LM Studio](./workshop/after-the-session/lm-studio.md).
+- The [extension topics](./workshop/07-extension.md): compaction, MCP, sub-agents, streaming, parallel tool calls, memory.

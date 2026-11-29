@@ -1,0 +1,1 @@
+Rename the function calc_total to compute_total and update every caller. Run the tests to check.
