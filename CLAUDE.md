@@ -6,7 +6,7 @@ Guidance for Claude Code when maintaining this repository. (Students use Codex, 
 
 The **starter repo** for a 2-hour workshop where students build a Python coding agent in a GitHub Codespace, using Codex CLI as a tutor. There is deliberately **no reference solution on `main`**: students' Codex must not be able to read one. Our own worked solution lives on a **local-only** `solution` branch: never push it.
 
-- Session plan (Dominique's): `facilitator/session-plan.md`
+- Session plan (Dominique's): `docs/AI Coding Agent Workshop Session Plan.md`
 - Iteration log (what we change and why): `facilitator/session-notes.md`. Add an entry when you find something unclear or change the approach.
 
 ## Layout

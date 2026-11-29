@@ -1,6 +1,6 @@
 # Workshop iteration notes
 
-Working log for reshaping the workshop along the lines of Dominique's plan ([session-plan.md](./session-plan.md)).
+Working log for reshaping the workshop along the lines of Dominique's plan ([the session plan](../docs/AI%20Coding%20Agent%20Workshop%20Session%20Plan.md)).
 Add an entry whenever something is unclear, hard, or done differently. Each entry: **what**, **why it matters**, **proposed change** (+ status).
 
 Status tags: `open` · `decided` · `done` · `rejected` · `verify` (built, needs a dry run with the real key)
@@ -164,6 +164,24 @@ Built each track on top of our exercise-06 agent, following the track text as a 
 | Sub-agents | ✅ | Sub-agent used 11 messages (4 file reads), main agent kept 5, correct answer 7 (not the docs' 3). Needs a `run_agent()` refactor of the tool loop first. | – |
 
 Not tested: the warm-up (agent adds a tool to itself).
+
+### 29 Nov (night): Seppe's partial run (01–03) + Claude's `$start` run of 04–06
+
+Seppe (Codex **VS Code extension**, `$start`, fast preview of 01–03), comments in `docs/run-through_comments.md`:
+- Agent should say explicitly to open the exercise file. → `$start` step 1 now does.
+- 02 prediction "turn 3 … pirate prompt" undefined. → rewritten with the setup spelled out. Same fix for 03 ("HTTP requests **to the model API**").
+- Questions must be self-contained. → rule in AGENTS.md and `$start`.
+- Also seen in the log: Codex invented exercise titles in progress.md ("Safer tools"), now taken from the files; wrong predictions were recorded and later *told* → now "point to the evidence, let them find it".
+
+Claude, `$start` from 04 (agent at 03 state, fixed rules):
+| Step | Observation | Change |
+|---|---|---|
+| Resume | Correct exercise, real title, told to open the file, self-contained prediction. | – |
+| 04 build | Plumbing + one `TODO(human)`; conceptual check before building; didn't claim untested results. | – |
+| 04 look-back | Didn't reveal the tool order; asked to check the `--debug` trace. Trace showed parallel reads + test run before the edit. | – |
+| 04 teach-back | Confirmed right parts, corrected "the model stops after a refusal", asked one why. | – |
+| 05 | No Predict-first in the file, so Codex invented one. Refused to diagnose failure 1, pointed to the exercise-03 trace. Failure 2: a good coding prompt makes the model use `head`/`tail` first, avoiding the problem. Exercise asks for `usage` tokens that the trace doesn't show. Codex **skipped the quiz** on "move on". | Predict-first added; "use read_file" prompt; token usage in 03's trace; quiz not skipped on "move on". |
+| 06 | Round 1 2/5; **`httpx.ReadTimeout` (30 s) crashed one task**: second time seen, and the tuning rules don't allow fixing it. Codex asked for a trace diagnosis before any tuning advice. | AGENTS.md: 120 s timeout + one retry on timeout/429; clean EOF in the REPL. |
 
 ## 4b. Smoke test results (29 Nov, real key)
 
