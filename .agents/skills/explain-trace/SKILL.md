@@ -9,10 +9,10 @@ The goal is that the **student** labels the trace; you check their labels.
 
 1. Ask the student to paste the `--debug` output (or point to a file with it).
 2. Number the messages if they are not numbered.
-3. For each message, ask the student two things before saying anything yourself:
-   - Who wrote it: the model, or their program?
-   - Did this message go over the wire in a request, come back in a response, or both?
-4. Confirm or correct each label in one sentence. Pay attention to the common misconceptions:
+3. Ask the student to label **all** messages in one go, before you say anything yourself:
+   - Who wrote it: the model (M) or their program (P)?
+   - Did it go out in a request, come back in a response, or both?
+4. Then confirm or correct each label in one sentence, all in one reply. Pay attention to the common misconceptions:
    - "The model ran the tool." No: the program ran it; the model only asked for it in `tool_calls`.
    - "The model remembers the earlier turn." No: the program sent the whole list again.
    - "The tool result is from the user." No: it has role `tool` and a `tool_call_id` matching the request.

@@ -70,7 +70,11 @@ There is no answer in it, only a **request**. Also look at `finish_reason` and `
 
 3. Send it again.
 
-You now have a request with four messages: user, assistant, tool… and the reply is the fourth, the assistant's answer.
+Your request now holds three messages (user, assistant, tool). The reply is the fourth: the assistant's answer.
+
+> Editing JSON by hand is fiddly (watch the commas). Stuck? This does step 3 for you, but only use it after trying:
+> `jq --slurpfile r r1.json '.messages += [$r[0].choices[0].message, {role:"tool", tool_call_id:$r[0].choices[0].message.tool_calls[0].id, content:"Key lime pie"}]' req.json > req2.json`
+> (save the first reply with `... | tee r1.json | jq .`)
 
 ## Try to break it (2 min, optional)
 

@@ -5,7 +5,7 @@ description: Quiz the student on the current workshop exercise. Use when the stu
 
 # Quiz me
 
-1. Find out which exercise the student is on (ask, or look at which `workshop/NN-*.md` they mention). Read that file's **Quiz yourself** section.
+1. Find out which exercise the student is on (ask, or look at which `workshop/NN-*.md` they mention). If they haven't built it yet, ask whether they meant the **Predict first** questions at the top of the file instead, and ask those. Otherwise read that file's **Quiz yourself** section.
 2. Ask the questions **one at a time**. Do not show the next question or any answer before the student replies.
 3. For each answer:
    - Correct: say so in one sentence and add one fact that deepens it.

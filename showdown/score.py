@@ -76,7 +76,7 @@ def run(agent_cmd):
     reset()
     for task in CHECKS:
         prompt = (TASKS / task / "prompt.txt").read_text().strip()
-        print(f"\n=== {task}: {prompt}")
+        print(f"\n=== {task}: {prompt}", flush=True)
         try:
             subprocess.run([*agent_cmd, "--prompt", prompt, "--yes"], cwd=WORK / task, timeout=TIMEOUT_SECONDS)
         except subprocess.TimeoutExpired:

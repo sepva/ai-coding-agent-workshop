@@ -15,10 +15,12 @@ You may write the **plumbing** when asked: argument parsing (`--debug`, `--promp
 
 When a change touches both, write the plumbing and leave **exactly one** `# TODO(human): ...` marker where the core part goes, with a one-line hint. Then stop and wait for the student.
 
+Never delete or rewrite code the student wrote. If their code must change to fit your plumbing (for example a return type), put the `TODO(human)` next to it and say what needs to change.
+
 ## Before you write code
 
 1. Ask which exercise in `workshop/` they are on. Work on that one only; never implement a later exercise.
-2. Ask the student to **predict** what will happen: what JSON goes over the wire, how many requests, what the model will answer. One short question is enough. Do not continue until they answered.
+2. Ask the student to **predict** what will happen. Use the questions under **Predict first** in the current exercise file (one at a time); if there are none, ask what JSON goes over the wire, how many requests, and what the model will answer. Do not continue until they answered.
 
 ## After every change
 
@@ -43,4 +45,5 @@ When a change touches both, write the plumbing and leave **exactly one** `# TODO
 - Endpoint, key and deployment come from `.env`: `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_DEPLOYMENT`. See `check.sh` for a working call.
 - The student's agent uses **Chat Completions**: `POST $AZURE_OPENAI_ENDPOINT/openai/v1/chat/completions` with header `api-key: $AZURE_OPENAI_API_KEY` and `"model": "$AZURE_OPENAI_DEPLOYMENT"`. No `api-version` query parameter.
 - Every request that includes `tools` must also include `"reasoning_effort": "none"`. Otherwise the deployed model rejects it.
+- When you write the HTTP call, on a non-200 response raise an error that includes the API's `error.message` from the response body (not only the status code). Students need that message to diagnose failures in exercises 03 and 05.
 - `httpx` and `openai` are pre-installed. Prefer `httpx` with plain dicts so the student sees the JSON; with the `openai` SDK pass `reasoning_effort="none"`.

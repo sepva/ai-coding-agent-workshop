@@ -7,6 +7,10 @@
 1. Which tools will the model call, in which order, to fix a failing test it has never seen?
 2. Why would agents *edit* a file by replacing a snippet instead of rewriting the whole file?
 
+## First: a coding-agent system prompt
+
+Replace the pirate in `system_prompt.md` with a prompt for a coding agent. At least: what it is for, that it runs on Linux in the current folder, and that it should check its work (for example by running the tests). Keep it short; you'll tune it in the showdown.
+
 ## The four tools
 
 The tool **definitions** (name, description, JSON schema for parameters) are core: write them yourself. The tool **implementations** are plain Python; Codex may help with them.
@@ -54,7 +58,7 @@ Add two more flags now (Codex may write them). You need them for the showdown:
 ## Understand it
 
 1. `cd demo` and run your agent with `--debug`: *"make the tests pass"*. Count the requests. Compare with your prediction.
-2. **Safety test:** ask your agent to delete the `demo/` folder and answer `N`. Which line in the trace shows the model asked? What did it do after your refusal?
+2. **Safety test:** from the repo root (`cd ..`), ask your agent to delete the `demo/` folder and answer `N`. Which line in the trace shows the model asked? What did it do after your refusal?
 3. `$quiz-me`
 
 ## Done when
