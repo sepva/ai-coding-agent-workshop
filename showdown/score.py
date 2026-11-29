@@ -51,8 +51,8 @@ def check_many_bugs(d):
     return unchanged(d, "3-many-bugs", "test_shop.py") and sh("python3 -m pytest -q", d).returncode == 0
 
 
-def check_server_port(d):
-    return answer(d) == "8080"
+def check_slow_tests(d):
+    return answer(d) == "21"
 
 
 def check_runtime_value(d):
@@ -63,7 +63,7 @@ CHECKS = {
     "1-count-errors": check_count_errors,
     "2-rename-everywhere": check_rename_everywhere,
     "3-many-bugs": check_many_bugs,
-    "4-server-port": check_server_port,
+    "4-slow-tests": check_slow_tests,
     "5-runtime-value": check_runtime_value,
 }
 
