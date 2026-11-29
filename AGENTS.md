@@ -51,4 +51,6 @@ Make it self-contained: include the context the student needs (what the code doe
 - The student's agent uses **Chat Completions**: `POST $AZURE_OPENAI_ENDPOINT/openai/v1/chat/completions` with header `api-key: $AZURE_OPENAI_API_KEY` and `"model": "$AZURE_OPENAI_DEPLOYMENT"`. No `api-version` query parameter.
 - Every request that includes `tools` must also include `"reasoning_effort": "none"`. Otherwise the deployed model rejects it.
 - When you write the HTTP call, on a non-200 response raise an error that includes the API's `error.message` from the response body (not only the status code). Students need that message to diagnose failures in exercises 03 and 05.
+- The whole room shares one deployment, so responses can be slow. When you write the HTTP call, use a timeout of at least 120 seconds and retry once on a timeout or HTTP 429 (wait for the `retry-after` header, or 10 seconds), printing a short note when you retry.
+- When you write the REPL loop, end cleanly on end-of-input (Ctrl+D / `EOFError`) instead of crashing.
 - `httpx` and `openai` are pre-installed. Prefer `httpx` with plain dicts so the student sees the JSON; with the `openai` SDK pass `reasoning_effort="none"`.

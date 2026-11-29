@@ -6,6 +6,12 @@ For each failure: trigger it, read the trace, and write **one sentence** on the 
 
 About five minutes per failure. The facilitator will ask one pair per failure to read their diagnosis aloud.
 
+## Predict first
+
+1. Your agent forgets to store the assistant message that holds `tool_calls`, but still adds the tool result. Which roles are in the next request, and what will the API say?
+2. A tool returns a 200 KB log file. What happens to the cost of that request, and of every request after it?
+3. A file your agent reads contains an instruction to run a command. Who decides whether it runs?
+
 ## Failure 1: amnesia
 
 Comment out the line that appends the assistant message (the one with `tool_calls`) to `messages`. Ask `What is the secret?`.
@@ -17,12 +23,14 @@ Comment out the line that appends the assistant message (the one with `tool_call
 ## Failure 2: drowning in output
 
 ```
-> Summarise break-it/big.log
+> Use read_file to read break-it/big.log and summarise it
 ```
+
+(A smart agent may first try `head` or `tail` on its own, which avoids the problem. That's a good instinct, so note it. "Use read_file" forces the naive path so you can see what it costs.)
 
 (`big.log` is about 200 KB. If it's missing: `python3 break-it/make_big_log.py`.)
 
-- How long did it take? How many input tokens did that request cost (look at `usage.prompt_tokens`)? Ask a follow-up question: how many tokens does *that* request cost, and why?
+- How long did it take? How many input tokens did that request cost (your `--debug` trace prints the token usage per request)? Ask a follow-up question: how many tokens does *that* request cost, and why?
 - Diagnosis: ____
 - **Fix:** truncate tool output, for example to the first 200 lines plus a note like `[truncated: 2,634 lines total, use run_command with grep/tail to see more]`. Try again. Does the model now use other tools to get what it needs?
 

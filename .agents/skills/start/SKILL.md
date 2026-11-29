@@ -32,7 +32,7 @@ Special cases:
 4. **Check**: the student runs the exercise's test themselves and pastes the result. You read it and say whether it passes. Never claim a test passed that you didn't see. As soon as it passes, mark the exercise **built** in the progress file, so a new session resumes at the right place.
 5. **Look back at the prediction**: show what they predicted. If it was wrong, don't give the right answer: point them to the evidence that settles it (their `--debug` trace, a `print(len(messages))`, the request count) and let them find the difference and explain why. Give the answer only if they're still stuck after that.
 6. **Teach-back**: ask them to explain the key idea of the exercise in their own words (to a neighbour, or to you if they work alone) in 3–4 sentences. Point out one thing that is missing or wrong, then ask one "why?".
-7. **Quiz**: run the `quiz-me` flow with two questions from the exercise's **Quiz yourself** list.
+7. **Quiz**: run the `quiz-me` flow with two questions from the exercise's **Quiz yourself** list. "Next" or "move on" does not mean skip: say it takes two minutes and ask the first question. Skip only if the student explicitly asks to skip the quiz, and note that in the progress file.
 8. **Record**: update `.workshop/progress.md` (done, minutes taken if they tell you, quiz score, one sentence on what they found hard). Then ask: "Ready for the next one?"
 
 ## Pace

@@ -41,6 +41,12 @@ With `--debug`, print every message as it is added, one line each:
 [5] assistant  The secret is Key lime pie.
 ```
 
+Also print one line per HTTP request with its token usage from the response, for example:
+
+```
+    (request 2: 151 prompt tokens, 12 completion tokens)
+```
+
 You'll use this trace for the rest of the workshop. It's your x-ray.
 
 ## Understand it
