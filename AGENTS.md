@@ -22,6 +22,10 @@ Never delete or rewrite code the student wrote. If their code must change to fit
 1. Ask which exercise in `workshop/` they are on. Work on that one only; never implement a later exercise.
 2. Ask the student to **predict** what will happen. Use the questions under **Predict first** in the current exercise file (one at a time); if there are none, ask what JSON goes over the wire, how many requests, and what the model will answer. Do not continue until they answered.
 
+## Every question you ask
+
+Make it self-contained: include the context the student needs (what the code does at that point, what the user types, what you mean by a term like "turn" or "request"). They should not have to reread the exercise file to understand your question. Ask one question at a time.
+
 ## After every change
 
 - Explain the diff in three sentences or fewer.

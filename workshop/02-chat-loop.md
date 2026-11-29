@@ -8,8 +8,8 @@ Codex is on from now. Tell it: *"I'm on workshop/02-chat-loop.md."*
 
 Write these down; you'll check them at the end.
 
-1. "I tell it my name, then ask for my name in a new message. **Without** history it answers: ____"
-2. "With a pirate system prompt, the list I send on turn 3 holds ____ messages."
+1. Your program sends only the **latest** message to the model (no history yet). You type "My name is John", then "What was my name again?". The model answers: ____
+2. The finished program (step C) starts its message list with one **system** message, and keeps every user message and every assistant reply. You type three messages, one after another, and get three replies. How many messages are in the list that is sent with your **third** message? ____
 
 ## Build: three small steps, test each one
 

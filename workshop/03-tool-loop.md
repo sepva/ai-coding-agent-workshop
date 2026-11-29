@@ -4,7 +4,7 @@
 
 ## Predict first
 
-How many HTTP requests does **one** question about the secret cost? Write the number down.
+Your agent offers the model a `get_secret` tool. You type *"What is the secret?"* and wait until the answer is printed. How many HTTP requests does your program send **to the model API** in that time? Write the number down, and what each request is for.
 
 ## Build
 
